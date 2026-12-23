@@ -9,7 +9,7 @@ use Omarsenusi\MarketplacePlatforms\Models\PlatformWebhookDelivery;
 /**
  * Free-text store search for the delivery monitor: store id, owner
  * email, store name, or store link/domain. Matches through the
- * delivery's connection AND through the store id in the payload, so
+ * delivery's connection AND through the store id it was sent for, so
  * deliveries that arrived before the connection existed are found too.
  */
 final class DeliverySearch
@@ -57,16 +57,7 @@ final class DeliverySearch
                 $q->whereIn('connection_id', $connectionIds);
             }
 
-            foreach ($storeIds as $storeId) {
-                foreach (['merchant', 'store_id'] as $key) {
-                    $q->orWhere("payload->{$key}", $storeId);
-
-                    // Salla sends `merchant` as a JSON number.
-                    if (ctype_digit($storeId) && strlen($storeId) <= 18) {
-                        $q->orWhere("payload->{$key}", (int) $storeId);
-                    }
-                }
-            }
+            $q->orWhereIn('external_store_id', $storeIds);
         });
     }
 }

@@ -2,7 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
-## 0.1.0 - unreleased
+## 0.2.0 - 2026-12-23
+
+- Optional encryption of stored webhook payloads
+  (`platforms.webhooks.encrypt_payloads`, off by default) and the
+  `platforms:webhooks:encrypt-payloads` command for older rows.
+- `platform_webhook_deliveries.external_store_id`: the store id has its
+  own column, filled on insert, and store search reads it instead of
+  the payload. Run the migrations when upgrading.
+
+## 0.1.0
 
 - Initial standalone extraction: Salla and Zid drivers (easy-mode and
   custom OAuth, token exchange/refresh, store profiles, embedded launch

@@ -7,10 +7,19 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 use Omarsenusi\MarketplacePlatforms\Enums\DeliveryStatus;
+use Omarsenusi\MarketplacePlatforms\Support\DeliveryPayload;
+use Omarsenusi\MarketplacePlatforms\Support\StoreSummary;
 
 class PlatformWebhookDelivery extends Model
 {
     use HasUuids;
+
+    protected static function booted(): void
+    {
+        static::creating(function (self $delivery): void {
+            $delivery->external_store_id ??= StoreSummary::storeIdIn($delivery->payload);
+        });
+    }
 
     public function newUniqueId(): string
     {
@@ -22,6 +31,7 @@ class PlatformWebhookDelivery extends Model
         'endpoint_id',
         'platform_id',
         'connection_id',
+        'external_store_id',
         'external_event_id',
         'topic',
         'headers',
@@ -41,7 +51,7 @@ class PlatformWebhookDelivery extends Model
     protected $casts = [
         'status' => DeliveryStatus::class,
         'headers' => 'array',
-        'payload' => 'array',
+        'payload' => DeliveryPayload::class,
         'attempt_count' => 'integer',
         'max_attempts' => 'integer',
         'duration_ms' => 'integer',

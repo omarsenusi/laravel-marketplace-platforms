@@ -98,10 +98,15 @@ final class StoreSummary
 
     public static function payloadStoreId(PlatformWebhookDelivery $delivery): ?string
     {
-        $payload = is_array($delivery->payload) ? $delivery->payload : [];
+        return $delivery->external_store_id ?? self::storeIdIn($delivery->payload);
+    }
+
+    /** @param  array<mixed>|null  $payload */
+    public static function storeIdIn(?array $payload): ?string
+    {
         $storeId = $payload['merchant'] ?? $payload['store_id'] ?? null;
 
-        return is_string($storeId) || is_int($storeId) ? (string) $storeId : null;
+        return (is_string($storeId) || is_int($storeId)) && strlen((string) $storeId) <= 191 ? (string) $storeId : null;
     }
 
     /**

@@ -37,11 +37,15 @@ return [
     | throttle: rate limit for the public ingress endpoint, in the
     |           "maxAttempts,decayMinutes" format Laravel's throttle
     |           middleware expects.
+    | encrypt_payloads: store payloads encrypted with the app key (they
+    |           carry customer data). Rows stored earlier are encrypted
+    |           by `platforms:webhooks:encrypt-payloads`.
     |
     */
     'webhooks' => [
         'queue' => env('PLATFORMS_WEBHOOKS_QUEUE', 'default'),
         'throttle' => env('PLATFORMS_WEBHOOKS_THROTTLE', '600,1'),
+        'encrypt_payloads' => env('PLATFORMS_WEBHOOKS_ENCRYPT_PAYLOADS', false),
     ],
 
     /*
