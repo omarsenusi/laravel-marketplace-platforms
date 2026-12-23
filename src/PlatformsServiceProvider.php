@@ -18,6 +18,7 @@ use Omarsenusi\MarketplacePlatforms\Commerce\SallaSettlementGateway;
 use Omarsenusi\MarketplacePlatforms\Commerce\SallaShipmentWriter;
 use Omarsenusi\MarketplacePlatforms\Commerce\SallaShippingSetup;
 use Omarsenusi\MarketplacePlatforms\Commerce\SallaTransactionWriter;
+use Omarsenusi\MarketplacePlatforms\Console\EncryptWebhookPayloads;
 use Omarsenusi\MarketplacePlatforms\Console\PurgeWebhookDeliveries;
 use Omarsenusi\MarketplacePlatforms\Console\RefreshDueTokens;
 use Omarsenusi\MarketplacePlatforms\Console\SendClaimReminders;
@@ -152,7 +153,7 @@ class PlatformsServiceProvider extends ServiceProvider
         Event::listen(PasswordReset::class, MarkClaimedOnPasswordReset::class);
 
         if ($this->app->runningInConsole()) {
-            $this->commands([PurgeWebhookDeliveries::class, RefreshDueTokens::class, SendClaimReminders::class]);
+            $this->commands([PurgeWebhookDeliveries::class, EncryptWebhookPayloads::class, RefreshDueTokens::class, SendClaimReminders::class]);
 
             $this->publishes([
                 __DIR__.'/../config/platforms.php' => config_path('platforms.php'),

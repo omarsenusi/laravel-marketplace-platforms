@@ -69,6 +69,7 @@ All keys live in `config/platforms.php` (`PLATFORMS_` env prefix):
 | `models.user` / `models.workspace` | Host Eloquent models (defaults `App\Models\User`, `App\Models\Workspace`) |
 | `tables.users` / `tables.workspaces` | Host table names for foreign keys (defaults `users`, `workspaces`) |
 | `webhooks.queue` / `webhooks.throttle` | Queue + rate limit for webhook ingress |
+| `webhooks.encrypt_payloads` | Store webhook payloads encrypted with the app key (default off). Then run `platforms:webhooks:encrypt-payloads` once for older rows |
 | `claim.ttl_hours` / `claim.max_reminders` | Claim-link lifetime + reminder cap |
 | `claim.home` | Where to redirect after a successful claim (default `/dashboard`) |
 | `embedded.frame_ancestors` | CSP `frame-ancestors` for the launch response |
@@ -297,6 +298,7 @@ and launch flows redirect to them).
 | Command | Schedule |
 | ------- | -------- |
 | `platforms:webhooks:purge` | hourly — delete deliveries past `expires_at` |
+| `platforms:webhooks:encrypt-payloads` | by hand — encrypt payloads stored before `webhooks.encrypt_payloads` was turned on |
 | `platforms:tokens:refresh-due` | every 15 minutes — dispatch due refreshes |
 | `platforms:claims:remind` | daily — claim reminders at days 1/3/7, max 3 |
 
